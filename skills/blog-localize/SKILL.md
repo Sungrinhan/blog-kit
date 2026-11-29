@@ -15,7 +15,7 @@ license: MIT
 compatibility: Standalone within claude-blog. Invoked by blog-multilingual.
 metadata:
   author: AgriciDaniel
-  version: "2.3.1-kit.5"
+  version: "2.3.1-kit.6"
   category: blog
 ---
 

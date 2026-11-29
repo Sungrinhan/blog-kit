@@ -9,6 +9,16 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 이 절은 포크(blog-kit) 릴리스 기록이다. 업스트림 기준 커밋과 포크 변경 목록은 [`FORK.md`](FORK.md)에 있다. 아래 `[Unreleased]`부터는 업스트림 기록 그대로다.
 
+### [2.3.1-kit.6] - 2026-11-30
+
+#### Fixed
+
+- 한국어 글(`lang: ko`)이 좁은 화면에서 줄 끝마다 단어 중간("빌/드하고")에서 잘리던 것을 고친다. 페이지 CSS가 `:lang(ko)`에만 `word-break:keep-all`과 `overflow-wrap:break-word`를 걸어 띄어쓰기 자리에서 줄을 바꾸고, 띄어쓰기 없이 긴 URL·코드 이름만 예외로 끊는다. 제목과 dek에는 `text-wrap:balance`를 더해 줄 길이를 고르게 한다(지원하지 않는 브라우저는 무시).
+
+#### Changed
+
+- 같은 원고라도 다시 렌더하면 페이지 CSS가 달라진다. 본문(`blog-body-sha256`)은 그대로다.
+
 ### [2.3.1-kit.5] - 2026-11-25
 
 #### Fixed
