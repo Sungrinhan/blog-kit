@@ -45,6 +45,8 @@ LINE_STARTS = """(p) => {
 def test_korean_pages_keep_words_whole_and_other_pages_are_unchanged():
     rule = re.search(r":lang\(ko\)\{([^}]*)\}", RENDER.CSS)
     assert rule and "word-break:keep-all" in rule.group(1)
+    # The kicker's letter-spacing is sized for Latin capitals; Korean gets a tight one.
+    assert re.search(r":lang\(ko\) \.kicker\{letter-spacing:\.0\d+em\}", RENDER.CSS)
     # keep-all applies only to Korean: unscoped, it would stop Chinese and
     # Japanese text, which has no spaces, from wrapping at all.
     assert not re.search(r"(^|\n|\})(body|html|p|article)\{[^}]*keep-all", RENDER.CSS)

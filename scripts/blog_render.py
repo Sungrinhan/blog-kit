@@ -213,6 +213,7 @@ html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
 body{background:var(--bg);color:var(--text);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;line-height:1.65;margin:0;font-size:17px;-webkit-font-smoothing:antialiased}
 article{max-width:740px;margin:0 auto;padding:3rem 1.5rem 5rem}
 :lang(ko){word-break:keep-all;overflow-wrap:break-word}
+:lang(ko) .kicker{letter-spacing:.02em}
 h1,h2,h3,.dek{text-wrap:balance}
 .kicker{font-family:ui-monospace,"SF Mono",Monaco,monospace;font-size:.78rem;letter-spacing:.12em;text-transform:uppercase;color:var(--accent);margin:0 0 .85rem;font-weight:600}
 h1{font-size:clamp(2rem,5vw,2.85rem);line-height:1.12;letter-spacing:-.025em;margin:0 0 1.1rem;font-weight:800}
