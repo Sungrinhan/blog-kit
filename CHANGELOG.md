@@ -13,7 +13,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 #### Fixed
 
-- 한국어 글(`lang: ko`)이 좁은 화면에서 줄 끝마다 단어 중간("빌/드하고")에서 잘리던 것을 고친다. 페이지 CSS가 `:lang(ko)`에만 `word-break:keep-all`과 `overflow-wrap:break-word`를 걸어 띄어쓰기 자리에서 줄을 바꾸고, 띄어쓰기 없이 긴 URL·코드 이름만 예외로 끊는다. 제목과 dek에는 `text-wrap:balance`를 더해 줄 길이를 고르게 한다(지원하지 않는 브라우저는 무시).
+- 한국어 글(`lang: ko`)이 좁은 화면에서 줄 끝마다 단어 중간("빌/드하고")에서 잘리던 것을 고친다. 페이지 CSS가 `:lang(ko)`에만 `word-break:keep-all`과 `overflow-wrap:break-word`를 걸어 띄어쓰기 자리에서 줄을 바꾸고, 띄어쓰기 없이 긴 URL·코드 이름만 예외로 끊는다. 제목과 dek에는 `text-wrap:balance`를 더해 줄 길이를 고르게 한다(지원하지 않는 브라우저는 무시). 영문 대문자용 kicker 글자 간격(`.12em`)은 한국어에서 `.02em`으로 줄여 "아 키 텍 처"처럼 벌어지지 않게 한다.
 
 #### Changed
 
