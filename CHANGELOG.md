@@ -9,6 +9,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 이 절은 포크(blog-kit) 릴리스 기록이다. 업스트림 기준 커밋과 포크 변경 목록은 [`FORK.md`](FORK.md)에 있다. 아래 `[Unreleased]`부터는 업스트림 기록 그대로다.
 
+### [2.3.1-kit.7] - 2026-11-30
+
+#### Added
+
+- 본문 접기 블록(`<details>`·`<summary>`) 스타일. 테두리·여백·그림자가 있는 상자에 질문 줄은 굵게, 펼치면 질문 아래 점선으로 답과 나눈다. 글 끝 스스로 점검 퀴즈처럼 여러 개를 이어 둬도 서로 붙어 보이지 않는다. sanitizer는 전부터 두 태그를 허용했다.
+
 ### [2.3.1-kit.6] - 2026-11-30
 
 #### Fixed
