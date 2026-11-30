@@ -241,6 +241,11 @@ svg{max-width:100%;height:auto}
 figure{margin:0 0 1.75rem}
 figure svg{display:block;margin:0 auto}
 figcaption{color:var(--muted);font-size:.875rem;margin-top:.5rem}
+details{background:var(--surface);border:1px solid var(--border);border-radius:10px;padding:.85rem 1.1rem;margin:0 0 .9rem;box-shadow:var(--shadow)}
+summary{cursor:pointer;font-weight:600;line-height:1.5}
+summary:hover{color:var(--accent-deep)}
+details[open]>summary{margin-bottom:.75rem;padding-bottom:.75rem;border-bottom:1px dashed var(--border)}
+details>:last-child{margin-bottom:0}
 .chart-muted{fill:#4b5563}
 @media (prefers-color-scheme:dark){.chart-muted{fill:#d1d5db}}
 .table-wrap{max-width:100%;overflow-x:auto;margin:0 0 1.5rem;-webkit-overflow-scrolling:touch}
