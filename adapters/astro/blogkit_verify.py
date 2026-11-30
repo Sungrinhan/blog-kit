@@ -82,8 +82,8 @@ import xml.etree.ElementTree as ET
 from pathlib import Path
 from urllib.parse import unquote, urlsplit
 
-VERIFIER_VERSION = "2.3.1-kit.7"
-SELF_DIGEST = {"sha256": "824bc3e0ceacc2e612e1feb4590543ac7310823284ab8585f1cd2cb2faaaec5f"}
+VERIFIER_VERSION = "2.3.1-kit.8"
+SELF_DIGEST = {"sha256": "9b3fcd0cea4baeb0c5e462e38a98f909d989384c8b597fbf47bcbd5408bbaab4"}
 
 HASH_ALGO = "blogkit-content-v1"
 HASH_HEADER = b"blogkit-content-v1\n"
