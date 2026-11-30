@@ -102,7 +102,7 @@ produce. The markdown file stem is the artifact stem (`S.html`, `S.pdf`) unless
 | `site_url` | Optional absolute http(s) URL (no user info, query or fragment; trailing slash kept) | Footer "Published at" link (the canonical origin when absent); when set, also a JSON-LD `publisher` Organization (name: `site_name`, else the `site_url` host) and a second JSON-LD block with a `BreadcrumbList` (site, then post) |
 | `author_url` | Optional http(s) URL | JSON-LD `author.url` |
 | `author_same_as` | Optional list of http(s) URLs (block list or inline array) | JSON-LD `author.sameAs` |
-| `lang` | Optional (default `en`) | `<html lang>`, JSON-LD `inLanguage` |
+| `lang` | Optional (default `en`) | `<html lang>`, JSON-LD `inLanguage`; `ko` (any `ko-*`) also switches the byline, footer, updated line and table label to Korean, other values keep the English text |
 | `og_image_alt` | Recommended | `alt` of the hero image and `og:image:alt` (defaults to the title) |
 | `tags` | Optional list: block list or inline array (`["a", "b"]` or `[a, b]`; an empty, non-string or quoted-but-not-JSON item fails the render) | JSON-LD `keywords`, the kicker |
 | `kicker` | Optional | Label above the title |

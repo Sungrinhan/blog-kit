@@ -195,11 +195,11 @@ HTML_TEMPLATE = """<!DOCTYPE html>
 <p class="kicker">{kicker_escaped}</p>
 <h1>{title_escaped}</h1>
 <p class="dek">{description_escaped}</p>
-<p class="byline"><strong>By {author_escaped}</strong> &middot; {published_human} &middot; {reading_time_min} min read &middot; {word_count} words</p>{updated_html}
+<p class="byline"><strong>{by_prefix}{author_escaped}</strong> &middot; {published_human} &middot; {reading_text}</p>{updated_html}
 </header>
 <figure class="hero"><img src="{hero_filename}" alt="{og_image_alt_escaped}" width="1200" height="630" fetchpriority="high"></figure>
 {body_html}
-<footer class="post-footer"><span>Published at <a href="{site_url_or_dash}" data-bs-generated="1">{site_name_escaped}</a></span><span>{published_human} &middot; {author_escaped}</span></footer>
+<footer class="post-footer"><span>{published_before}<a href="{site_url_or_dash}" data-bs-generated="1">{site_name_escaped}</a>{published_after}</span><span>{published_human} &middot; {author_escaped}</span></footer>
 </article>
 </body>
 </html>
@@ -258,6 +258,35 @@ th{background:var(--code-bg);font-weight:700}
 @media print{body{background:#fff;color:#000;font-size:11pt}article{max-width:none;padding:0 1rem}.hero{box-shadow:none}.table-wrap{overflow:visible}}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 """
+
+
+# Fork: fixed page text by frontmatter `lang` (primary subtag). English is
+# the upstream text, byte for byte. A Korean byline keeps the author name
+# alone before the first "·" because Gate 5 matches that segment to the
+# JSON-LD author; reading time replaces the English word count there.
+UI_TEXT = {
+    "en": {
+        "by": "By ",
+        "reading": "{minutes} min read &middot; {words} words",
+        "updated": "Updated",
+        "published_before": "Published at ",
+        "published_after": "",
+        "table": "Table",
+    },
+    "ko": {
+        "by": "",
+        "reading": "읽는 데 {minutes}분",
+        "updated": "수정",
+        "published_before": "",
+        "published_after": "에 게시",
+        "table": "표",
+    },
+}
+
+
+def _ui_text(lang: object) -> dict:
+    primary = str(lang or "en").strip().lower().replace("_", "-").split("-")[0]
+    return UI_TEXT.get(primary, UI_TEXT["en"])
 
 
 def _slugify(text: str) -> str:
@@ -974,6 +1003,12 @@ def _render_html(md_path: Path, out_dir: Path, hero_filename: str) -> Path:
     # the H1 is still recognised; count=1 so only the leading H1 is stripped,
     # never a legitimate mid-document H1.
     body_html = re.sub(r"\A\s*<h1\b[^>]*>.*?</h1>\s*", "", body_html, count=1, flags=re.DOTALL)
+    ui = _ui_text(fm.get("lang", "en"))
+    if ui["table"] != UI_TEXT["en"]["table"]:
+        body_html = body_html.replace(
+            '<div class="table-wrap" role="region" aria-label="Table" tabindex="0">',
+            f'<div class="table-wrap" role="region" aria-label="{ui["table"]}" tabindex="0">',
+        )
     # Word count from rendered visible text. Must match what Gate 5 measures
     # from <article> so the wordCount injected into JSON-LD does not drift
     # past the 5% tolerance and falsely block delivery. Gate 5's _MetaParser
@@ -1019,11 +1054,13 @@ def _render_html(md_path: Path, out_dir: Path, hero_filename: str) -> Path:
             f'\n<meta property="article:modified_time" content="{_safe_attr(modified)}">' if modified_differs else ""
         ),
         updated_html=(
-            f'\n<p class="updated">Updated <time class="updated" itemprop="dateModified" '
+            f'\n<p class="updated">{ui["updated"]} <time class="updated" itemprop="dateModified" '
             f'datetime="{_safe_attr(modified)}">{_safe_attr(modified)}</time></p>' if modified_differs else ""
         ),
-        reading_time_min=reading_time,
-        word_count=word_count,
+        by_prefix=ui["by"],
+        reading_text=ui["reading"].format(minutes=reading_time, words=word_count),
+        published_before=ui["published_before"],
+        published_after=ui["published_after"],
         kicker_escaped=_safe_attr(fm.get("kicker") or (fm.get("tags")[0].title() if isinstance(fm.get("tags"), list) and fm.get("tags") else "Article")),
         hero_filename=_safe_attr(hero_filename),
         body_html=BODY_START_MARKER + body_html + BODY_END_MARKER,
