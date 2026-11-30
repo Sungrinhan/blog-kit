@@ -12,7 +12,7 @@ argument-hint: "[generate|edit|setup] [description-or-path]"
 license: MIT
 metadata:
   author: AgriciDaniel
-  version: "2.3.1-kit.7"
+  version: "2.3.1-kit.8"
   optional-mcp-package: "@ycse/nanobanana-mcp"
 ---
 
